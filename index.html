@@ -9,11 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --void:#07090E; --canvas:#0B0E14; --surface:#111620; --surface-2:#161C28; --surface-3:#1B2230;
-  --line:#222A3A; --line-soft:#1A2130; --ink:#EEF1F6; --muted:#8B95A8;
-  --faint:#5C6678; --blue:#00B4D8; --blue-ink:#7DE3FB; --blue-wash:rgba(0,180,216,.10);
-  --amber:#E2A33C; --good:#34D399; --danger:#F0746A;
-  --display:'Fraunces',Georgia,serif; --ui:'DM Sans',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --void:#0B0B0B; --canvas:#121212; --surface:#1C1C1C; --surface-2:#242424; --surface-3:#2A2A2A;
+  --line:#343434; --line-soft:#252525; --ink:#E6E6E6; --muted:#9A9A9A;
+  --faint:#747474; --blue:#00B4D8; --blue-ink:#57DDF5; --blue-wash:rgba(0,180,216,.12);
+  --amber:#00B4D8; --good:#34D399; --danger:#F0746A;
+  --display:'Inter',system-ui,-apple-system,sans-serif; --ui:'Inter',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
   --shadow:0 40px 90px -30px rgba(0,0,0,.7); --shadow-sm:0 16px 40px -20px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,8 +21,9 @@ html{scroll-behavior:smooth}
 body{
   font-family:var(--ui); color:var(--ink); line-height:1.5;
   background:
-    radial-gradient(900px 500px at 78% -8%, rgba(0,180,216,.08), transparent 60%),
-    radial-gradient(700px 520px at -6% 4%, rgba(0,180,216,.05), transparent 55%),
+    linear-gradient(180deg,rgba(0,0,0,.24),rgba(18,18,18,.92) 30%),
+    radial-gradient(900px 500px at 82% -10%, rgba(0,180,216,.16), transparent 62%),
+    radial-gradient(700px 520px at -6% 4%, rgba(0,180,216,.08), transparent 55%),
     var(--canvas);
   -webkit-font-smoothing:antialiased; min-height:100vh;
 }
@@ -36,18 +37,18 @@ a{color:inherit;text-decoration:none}
 /* ── Top bar ───────────────────────────────────────────────── */
 .bar{
   display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
-  padding:16px 22px;border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(180deg, rgba(22,28,40,.72), rgba(17,22,32,.72));
+  padding:16px 22px;border:1px solid var(--line);border-radius:0;
+  background:linear-gradient(180deg, rgba(28,28,28,.92), rgba(18,18,18,.82));
   backdrop-filter:blur(20px);box-shadow:var(--shadow-sm);
 }
 .brandmark{display:flex;align-items:center;gap:14px}
 .mark{
-  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
-  font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.02em;
-  color:var(--void);background:linear-gradient(150deg,#43d4f2,var(--blue));
-  box-shadow:0 0 0 1px rgba(0,180,216,.4), 0 14px 30px -10px rgba(0,180,216,.55);
+  width:86px;height:48px;border-radius:0;display:grid;place-items:center;
+  font-family:var(--display);font-weight:700;font-size:0;letter-spacing:-.02em;
+  color:transparent;background:url("https://i.imgur.com/BbTeAmk.png") center/contain no-repeat;
+  box-shadow:none;
 }
-.brandmark strong{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.015em;display:block;line-height:1.05}
+.brandmark strong{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.015em;display:block;line-height:1.05}
 .brandmark span{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-top:3px}
 
 .readiness{display:flex;align-items:center;gap:18px;min-width:330px}
@@ -66,19 +67,19 @@ a{color:inherit;text-decoration:none}
   position:sticky;top:20px;display:flex;flex-direction:column;
   height:calc(100vh - 40px);
   border:1px solid var(--line);border-radius:22px;overflow:hidden;
-  background:linear-gradient(180deg, rgba(20,26,38,.65), rgba(15,20,29,.78));
+  background:linear-gradient(180deg, rgba(28,28,28,.88), rgba(18,18,18,.94));
   backdrop-filter:blur(20px);box-shadow:var(--shadow);
 }
 
 /* steps rail */
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px;border-bottom:1px solid var(--line-soft);background:rgba(7,9,14,.35)}
-.stepBtn{display:flex;align-items:center;gap:11px;text-align:left;padding:11px 12px;border-radius:13px;border:1px solid transparent;transition:.18s;color:var(--muted)}
-.stepBtn b{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.04em;color:var(--faint);padding:5px 7px;border-radius:8px;background:var(--surface-3);border:1px solid var(--line);transition:.18s}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px;border-bottom:1px solid var(--line-soft);background:rgba(0,0,0,.22)}
+.stepBtn{display:flex;align-items:center;gap:11px;text-align:left;padding:11px 12px;border-radius:0;border:1px solid transparent;transition:.18s;color:var(--muted)}
+.stepBtn b{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.04em;color:var(--faint);padding:5px 7px;border-radius:0;background:var(--surface-3);border:1px solid var(--line);transition:.18s}
 .stepBtn span{display:flex;flex-direction:column;line-height:1.15;font-weight:600;font-size:13.5px}
 .stepBtn small{font-weight:500;font-size:10.5px;letter-spacing:.02em;color:var(--faint);margin-top:2px}
 .stepBtn:hover{border-color:var(--line);color:var(--ink);background:var(--surface)}
 .stepBtn.active{border-color:rgba(0,180,216,.5);background:linear-gradient(180deg,rgba(0,180,216,.14),rgba(0,180,216,.05));color:var(--ink);box-shadow:inset 0 0 0 1px rgba(0,180,216,.12)}
-.stepBtn.active b{color:var(--void);background:linear-gradient(150deg,#43d4f2,var(--blue));border-color:transparent}
+.stepBtn.active b{color:var(--void);background:var(--blue);border-color:transparent}
 
 .panelScroll{flex:1;overflow-y:auto;padding:20px;scrollbar-width:thin;scrollbar-color:var(--surface-3) transparent}
 .panelScroll::-webkit-scrollbar{width:9px}
@@ -95,7 +96,7 @@ a{color:inherit;text-decoration:none}
 .field{margin:12px 0}
 .field label{display:block;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--muted);margin-bottom:7px}
 input,textarea,select{
-  width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);
+  width:100%;border:1px solid var(--line);border-radius:0;background:var(--surface-2);
   color:var(--ink);padding:12px 13px;outline:none;transition:.16s;font-size:14px;
 }
 input::placeholder,textarea::placeholder{color:var(--faint)}
@@ -105,12 +106,24 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(
 .row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .hint{color:var(--faint);font-size:11.5px;font-weight:500;margin-top:7px;line-height:1.45}
 
-.note{display:flex;gap:10px;padding:13px 14px;border:1px solid rgba(0,180,216,.25);background:var(--blue-wash);border-radius:13px;font-size:12.5px;line-height:1.5;color:#bfe9f6;font-weight:500;margin:12px 0}
+.note{display:flex;gap:10px;padding:13px 14px;border:1px solid rgba(0,180,216,.25);background:var(--blue-wash);border-radius:0;font-size:12.5px;line-height:1.5;color:#BFEFFC;font-weight:500;margin:12px 0}
 .note b{color:var(--blue-ink)}
+.quickStart{border:1px solid rgba(0,180,216,.28);background:linear-gradient(180deg,rgba(0,180,216,.13),rgba(28,28,28,.92));border-radius:0;padding:14px;margin:0 0 18px;box-shadow:inset 0 0 0 1px rgba(0,180,216,.08)}
+.quickStart strong{display:block;font-size:14px;letter-spacing:-.01em;margin-bottom:5px}
+.quickStart p{color:#bfe9f6;font-size:12.5px;line-height:1.45;font-weight:500}
+.miniGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.miniBtn{border:1px solid rgba(0,180,216,.32);background:rgba(0,0,0,.22);border-radius:0;padding:10px 11px;text-align:left;color:var(--ink);transition:.16s}
+.miniBtn:hover{background:rgba(0,180,216,.12);border-color:rgba(0,180,216,.5);transform:translateY(-1px)}
+.miniBtn b{display:block;font-size:12.5px}
+.miniBtn span{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:2px}
+.launchSummary{display:grid;gap:8px;margin-top:8px}
+.launchCard{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line-soft);background:var(--surface);border-radius:0;padding:11px 12px}
+.launchCard b{font-family:var(--mono);font-size:11px;color:var(--blue-ink);letter-spacing:.08em;text-transform:uppercase;min-width:68px}
+.launchCard span{font-size:12.5px;color:var(--muted);line-height:1.4;font-weight:500}
 
 /* theme picker */
 .themeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.themeCard{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:15px;padding:14px;transition:.18s;overflow:hidden}
+.themeCard{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:0;padding:14px;transition:.18s;overflow:hidden}
 .themeCard:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--swatch,#444);opacity:.85}
 .themeCard[data-theme="signature"]{--swatch:#1E5A45}
 .themeCard[data-theme="impact"]{--swatch:#E8443B}
@@ -128,7 +141,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(
 
 /* accent swatches */
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-.swatch{position:relative;display:inline-flex;align-items:center;gap:7px;padding:7px 10px 7px 8px;border:1px solid var(--line);background:var(--surface);border-radius:11px;transition:.16s;cursor:pointer}
+.swatch{position:relative;display:inline-flex;align-items:center;gap:7px;padding:7px 10px 7px 8px;border:1px solid var(--line);background:var(--surface);border-radius:0;transition:.16s;cursor:pointer}
 .swatch:hover{border-color:var(--faint);background:var(--surface-2)}
 .swatch.active{border-color:rgba(0,180,216,.6);background:var(--surface-2);box-shadow:0 0 0 1px rgba(0,180,216,.3)}
 .swatch:not(.matchTheme):not(.custom){padding:7px}
@@ -142,7 +155,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(
 
 /* toggles */
 .toggles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.toggle{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 12px;font-weight:600;font-size:13px;transition:.16s;cursor:pointer}
+.toggle{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:0;padding:11px 12px;font-weight:600;font-size:13px;transition:.16s;cursor:pointer}
 .toggle:hover{border-color:var(--line);background:var(--surface-2)}
 .toggle input{position:absolute;opacity:0;width:0;height:0}
 .toggle .sw{position:relative;width:34px;height:20px;border-radius:99px;background:var(--surface-3);border:1px solid var(--line);transition:.18s;flex:none}
@@ -151,12 +164,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(
 .toggle input:checked + .sw:after{left:16px;background:var(--blue);box-shadow:0 0 10px rgba(0,180,216,.6)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 16px;font-weight:600;font-size:13.5px;letter-spacing:.01em;transition:.18s;border:1px solid transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:0;padding:13px 16px;font-weight:600;font-size:13.5px;letter-spacing:.01em;transition:.18s;border:1px solid transparent}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.btn.primary{background:linear-gradient(150deg,#43d4f2,var(--blue));color:var(--void);box-shadow:0 14px 30px -12px rgba(0,180,216,.6)}
-.btn.primary:hover{box-shadow:0 18px 38px -12px rgba(0,180,216,.7)}
+.btn.primary{background:var(--blue);color:var(--void);box-shadow:0 14px 30px -12px rgba(0,180,216,.55)}
+.btn.primary:hover{box-shadow:0 18px 38px -12px rgba(0,180,216,.65)}
 .btn.ghost{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{background:var(--surface-3);border-color:var(--line)}
 .btn.subtle{background:transparent;border-color:var(--line);color:var(--muted)}
@@ -169,7 +182,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(
 
 /* checklist */
 .quality{display:grid;gap:7px;margin-top:8px}
-.q{display:flex;align-items:center;gap:11px;border:1px solid var(--line-soft);background:var(--surface);border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:500;color:var(--muted);transition:.16s}
+.q{display:flex;align-items:center;gap:11px;border:1px solid var(--line-soft);background:var(--surface);border-radius:0;padding:10px 12px;font-size:12.5px;font-weight:500;color:var(--muted);transition:.16s}
 .q .dot{flex:none;width:16px;height:16px;border-radius:99px;border:1.5px solid var(--faint);display:grid;place-items:center;font-size:9px;color:transparent;transition:.18s}
 .q.good{color:var(--ink);border-color:rgba(52,211,153,.28);background:rgba(52,211,153,.06)}
 .q.good .dot{border-color:var(--good);background:rgba(52,211,153,.18);color:var(--good)}
@@ -178,11 +191,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(
 /* ── Stage / preview ───────────────────────────────────────── */
 .stage{position:sticky;top:20px}
 .device{
-  border:1px solid var(--line);border-radius:22px;overflow:hidden;
-  background:linear-gradient(180deg, rgba(20,26,38,.6), rgba(13,17,24,.85));
+  border:1px solid var(--line);border-radius:0;overflow:hidden;
+  background:linear-gradient(180deg, rgba(28,28,28,.88), rgba(18,18,18,.94));
   box-shadow:var(--shadow);backdrop-filter:blur(10px);
 }
-.deviceBar{display:flex;align-items:center;gap:16px;padding:13px 16px;border-bottom:1px solid var(--line-soft);background:rgba(7,9,14,.4)}
+.deviceBar{display:flex;align-items:center;gap:16px;padding:13px 16px;border-bottom:1px solid var(--line-soft);background:rgba(0,0,0,.24)}
 .dots{display:flex;gap:7px;flex:none}
 .dots i{width:11px;height:11px;border-radius:99px;background:var(--surface-3);border:1px solid var(--line)}
 .dots i:first-child{background:#2b3242}
@@ -196,7 +209,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(
   repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px),
   radial-gradient(120% 100% at 50% 0,rgba(0,180,216,.05),transparent 60%);
   min-height:calc(100vh - 168px);display:flex;justify-content:center;align-items:flex-start;overflow:auto}
-iframe{display:block;width:100%;height:calc(100vh - 204px);min-height:620px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transition:width .25s ease}
+iframe{display:block;width:100%;height:calc(100vh - 204px);min-height:620px;background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transition:width .25s ease}
 
 .output{display:none;width:100%;min-height:340px;margin-top:14px;background:#05070b;color:#b9d9e6;border:1px solid var(--line);border-radius:14px;padding:16px;font:12px/1.6 var(--mono);white-space:pre;overflow:auto}
 
@@ -210,7 +223,7 @@ iframe{display:block;width:100%;height:calc(100vh - 204px);min-height:620px;back
 }
 @media(max-width:560px){
   .studio{width:min(100% - 24px,1560px)}
-  .steps,.themeGrid,.toggles,.row,.actions.two{grid-template-columns:1fr}
+  .steps,.themeGrid,.toggles,.row,.actions.two,.miniGrid{grid-template-columns:1fr}
   .readiness{min-width:0;width:100%}
   .bar{gap:16px}
 }
@@ -251,14 +264,23 @@ iframe{display:block;width:100%;height:calc(100vh - 204px);min-height:620px;back
 
         <!-- 01 BRAND -->
         <section class="step active" id="brand">
+          <div class="quickStart">
+            <strong>Build a trainer site in under 10 minutes</strong>
+            <p>Choose the niche, goal and offer. The BIFC studio shapes the copy, CTA, SEO and launch checklist around a page that can actually generate leads.</p>
+            <div class="miniGrid">
+              <button class="miniBtn" onclick="applySmartCopy()"><b>Write my copy</b><span>Load niche-specific copy and offer text.</span></button>
+              <button class="miniBtn" onclick="makeLaunchReady()"><b>Polish for launch</b><span>Fill missing SEO, proof and CTA defaults.</span></button>
+            </div>
+          </div>
+
           <div class="eyebrow">Design system</div>
           <div class="themeGrid" id="themeCards">
-            <button class="themeCard" data-theme="impact"><span class="pick"></span><strong>Atlas</strong><span>Bold and dark. Full-bleed, high-energy, performance.</span></button>
-            <button class="themeCard" data-theme="data"><span class="pick"></span><strong>Pace</strong><span>Sport-tech. Clean, precise, metric-led.</span></button>
-            <button class="themeCard active" data-theme="signature"><span class="pick"></span><strong>Studio</strong><span>Warm editorial. Versatile premium default.</span></button>
-            <button class="themeCard" data-theme="wellness"><span class="pick"></span><strong>Bloom</strong><span>Soft and airy. Lifestyle, women's, longevity.</span></button>
-            <button class="themeCard" data-theme="concierge"><span class="pick"></span><strong>Maison</strong><span>Luxury. Spacious, serif, private coaching.</span></button>
-            <button class="themeCard" data-theme="mono"><span class="pick"></span><strong>Form</strong><span>Pared-back. Big type, vast whitespace, minimal.</span></button>
+            <button class="themeCard" data-theme="impact"><span class="pick"></span><strong>Atlas</strong><span>Aether. Dark archive, bold feature density.</span></button>
+            <button class="themeCard" data-theme="data"><span class="pick"></span><strong>Pace</strong><span>Ecosystem. Metrics, panels and warm data clarity.</span></button>
+            <button class="themeCard active" data-theme="signature"><span class="pick"></span><strong>Studio</strong><span>Lumina. Brand-guideline polish and calm hierarchy.</span></button>
+            <button class="themeCard" data-theme="wellness"><span class="pick"></span><strong>Bloom</strong><span>NeuroSync. Mind-body focus with soft structure.</span></button>
+            <button class="themeCard" data-theme="concierge"><span class="pick"></span><strong>Maison</strong><span>Auralis. Focused conversion and premium access.</span></button>
+            <button class="themeCard" data-theme="mono"><span class="pick"></span><strong>Form</strong><span>Instance. Dark protocol, identity and action.</span></button>
           </div>
           <input type="hidden" id="theme" value="signature">
 
@@ -293,6 +315,31 @@ iframe{display:block;width:100%;height:calc(100vh - 204px);min-height:620px;back
             </select>
             <p class="hint">Loads proven copy for that niche. You can edit every word afterwards.</p>
           </div>
+          <div class="field">
+            <label>Main website goal</label>
+            <select id="conversionGoal">
+              <option value="consult">Book free consultations</option>
+              <option value="trial">Sell trial sessions</option>
+              <option value="application">Collect coaching applications</option>
+              <option value="call">Drive direct phone calls</option>
+            </select>
+            <p class="hint">This controls the CTA language, launch checklist and booking section so the page has one clear job.</p>
+          </div>
+          <div class="field">
+            <label>Main offer or package</label>
+            <select id="packageType">
+              <option value="pt">1-on-1 personal training</option>
+              <option value="smallGroup">Small group coaching</option>
+              <option value="challenge">6-week transformation challenge</option>
+              <option value="hybrid">Hybrid in-gym + online coaching</option>
+              <option value="nutrition">Training + nutrition support</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Biggest client problem</label>
+            <input id="clientProblem" value="They feel inconsistent, unsure what to do and need accountability.">
+            <p class="hint">Used in the generated page to make the offer feel specific instead of generic.</p>
+          </div>
           <div class="actions">
             <button class="btn ghost full" onclick="applySmartCopy()">Load copy for this niche</button>
             <button class="btn primary full" onclick="goStep('details')">Continue to details</button>
@@ -311,9 +358,10 @@ iframe{display:block;width:100%;height:calc(100vh - 204px);min-height:620px;back
             <div class="field"><label>Email</label><input id="email" value="sarah@example.com"></div>
           </div>
           <div class="field"><label>Credentials</label><input id="credentials" value="Cert III & IV Personal Training"></div>
+          <div class="field"><label>Instagram URL</label><input id="instagram" placeholder="https://instagram.com/yourhandle"></div>
 
           <div class="eyebrow">Photography</div>
-          <div class="note"><span>📸</span><span>Real photos are what separate a premium page from a template. The layout holds up with placeholders, but one strong hero shot does the heavy lifting.</span></div>
+          <div class="note"><span>Image</span><span>Real photos are what separate a premium page from a template. The layout holds up with placeholders, but one strong hero shot does the heavy lifting.</span></div>
           <div class="field"><label>Hero image URL</label><input id="heroImage" placeholder="Paste a GHL image URL"></div>
           <div class="field"><label>Gallery photo 1</label><input id="photo1" placeholder="Paste image URL"></div>
           <div class="field"><label>Gallery photo 2</label><input id="photo2" placeholder="Paste image URL"></div>
@@ -347,7 +395,7 @@ iframe{display:block;width:100%;height:calc(100vh - 204px);min-height:620px;back
           <div class="field"><label>Offer description</label><textarea id="starterText">We'll talk through your goals, training history, confidence level and next steps. No pressure. Just a clear plan for where to start.</textarea></div>
 
           <div class="eyebrow">Proof numbers</div>
-          <div class="note"><span>📈</span><span><b>This is what makes a coach look established.</b> Use real figures — they show in the hero and a stats band. Leave a number blank to hide it.</span></div>
+          <div class="note"><span>Proof</span><span><b>This is what makes a coach look established.</b> Use real figures — they show in the hero and a stats band. Leave a number blank to hide it.</span></div>
           <div class="row"><div class="field"><label>Stat 1 — number</label><input id="stat1Num" value="8"></div><div class="field"><label>Stat 1 — label</label><input id="stat1Label" value="Years coaching"></div></div>
           <div class="row"><div class="field"><label>Stat 2 — number</label><input id="stat2Num" value="200+"></div><div class="field"><label>Stat 2 — label</label><input id="stat2Label" value="Clients coached"></div></div>
           <div class="row"><div class="field"><label>Stat 3 — number</label><input id="stat3Num" value="4.9★"></div><div class="field"><label>Stat 3 — label</label><input id="stat3Label" value="Average rating"></div></div>
@@ -384,6 +432,7 @@ iframe{display:block;width:100%;height:calc(100vh - 204px);min-height:620px;back
           <div class="field"><label>Meta description</label><textarea id="metaDescription" placeholder="Auto-written if left blank"></textarea></div>
 
           <div class="eyebrow">Launch checklist</div>
+          <div class="launchSummary" id="launchSummary"></div>
           <div id="quality" class="quality"></div>
 
           <div class="actions">
@@ -435,43 +484,175 @@ performance:{headline:"Train harder, move better and perform with a plan built f
 over40:{headline:"Build strength, energy and confidence with training that fits your life.",subheadline:"Premium personal training for busy adults who want to feel stronger, move better and take control of their health without wasting time.",about:"I help busy adults improve strength, energy and confidence with structured training that respects their time, lifestyle and long-term health.",offer1Title:"Executive Personal Training",offer1Text:"Efficient, focused coaching built around your goals, schedule and lifestyle.",offer2Title:"Strength & Mobility Coaching",offer2Text:"Improve strength, posture, movement quality and confidence in the gym.",offer3Title:"Health Reset Program",offer3Text:"A practical plan for training, habits and accountability without overcomplicating your routine."}
 };
 
+const goalCopy={
+consult:{cta:"Book a free consult",starter:"Free 30-minute consultation",text:"We'll talk through your goals, training history, confidence level and next steps. No pressure. Just a clear plan for where to start.",label:"free consultation",action:"booking calendar"},
+trial:{cta:"Claim a trial session",starter:"Introductory trial session",text:"Start with a coached session so you can experience the training style, ask questions and leave with a clearer plan.",label:"trial session",action:"trial booking"},
+application:{cta:"Apply for coaching",starter:"Coaching application",text:"Answer a few quick questions so we can see whether the program is the right fit and map out the best next step.",label:"coaching application",action:"application form"},
+call:{cta:"Call to get started",starter:"Quick goal-setting phone call",text:"Call or send a quick message and we'll work out the right starting point for your goals, schedule and confidence level.",label:"phone enquiry",action:"phone number"}
+};
+const packageCopy={
+pt:{name:"1-on-1 personal training",promise:"private coaching, technique support and accountability"},
+smallGroup:{name:"small group coaching",promise:"community, structure and coach-led sessions without feeling lost"},
+challenge:{name:"6-week transformation challenge",promise:"a short, focused block with training structure, accountability and clear milestones"},
+hybrid:{name:"hybrid in-gym and online coaching",promise:"in-person coaching plus support between sessions"},
+nutrition:{name:"training and nutrition support",promise:"training structure, habit coaching and practical nutrition guidance"}
+};
+function currentGoal(){return goalCopy[raw("conversionGoal")]||goalCopy.consult}
+function currentPackage(){return packageCopy[raw("packageType")]||packageCopy.pt}
+function titleCase(s){return String(s||"").replace(/\b[a-z]/g,c=>c.toUpperCase()).replace("1-On-1","1-on-1").replace("In-Gym","In-Gym")}
+
 document.querySelectorAll(".stepBtn").forEach(b=>b.onclick=()=>goStep(b.dataset.step));
 document.querySelectorAll(".themeCard").forEach(b=>b.onclick=()=>{document.querySelectorAll(".themeCard").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("theme").value=b.dataset.theme;generate()});
 function setAccentActive(val){document.querySelectorAll(".swatch").forEach(s=>{const sv=s.classList.contains("custom")?"__custom__":(s.dataset.color||"");s.classList.toggle("active", val? (s.dataset.color===val):(s.classList.contains("matchTheme")))});}
 document.querySelectorAll(".swatch[data-color]").forEach(s=>s.onclick=()=>{const v=s.dataset.color||"";$("accentColor").value=v;if(v)$("customAccent").value=v;document.querySelectorAll(".swatch").forEach(x=>x.classList.remove("active"));s.classList.add("active");generate()});
 $("customAccent")&&$("customAccent").addEventListener("input",e=>{$("accentColor").value=e.target.value;document.querySelectorAll(".swatch").forEach(x=>x.classList.remove("active"));e.target.closest(".swatch").classList.add("active");generate()});
 function goStep(s){document.querySelectorAll(".stepBtn").forEach(t=>t.classList.toggle("active",t.dataset.step===s));document.querySelectorAll(".step").forEach(x=>x.classList.toggle("active",x.id===s));const sc=document.querySelector(".panelScroll");if(sc)sc.scrollTop=0;generate()}
-function applySmartCopy(){const p=presets[raw("persona")]||presets.everyday;Object.keys(p).forEach(k=>{$(k)&&($(k).value=p[k])});generate()}
+function applySmartCopy(){
+const p=presets[raw("persona")]||presets.everyday, g=currentGoal(), pkg=currentPackage();
+Object.keys(p).forEach(k=>{$(k)&&($(k).value=p[k])});
+$("primaryCta").value=g.cta;$("starterTitle").value=g.starter;$("starterText").value=g.text;
+if($("offer1Title"))$("offer1Title").value=titleCase(pkg.name);
+if($("offer1Text"))$("offer1Text").value=`Personalised ${pkg.promise} built around your goals, experience level and schedule.`;
+generate();flash("Niche copy loaded and tuned to the selected website goal.");
+}
+function makeLaunchReady(){
+const g=currentGoal(), pkg=currentPackage(), dName=raw("name")||"Your trainer", club=raw("club")||"BIFC";
+if(!raw("primaryCta").trim())$("primaryCta").value=g.cta;
+if(!raw("starterTitle").trim())$("starterTitle").value=g.starter;
+if(!raw("starterText").trim())$("starterText").value=g.text;
+if(!raw("metaTitle").trim())$("metaTitle").value=`${dName} | ${pkg.name} at ${club}`;
+if(!raw("metaDescription").trim())$("metaDescription").value=`${dName} helps clients with ${pkg.promise}. ${g.cta} and get a clear plan for your next step.`;
+if(!raw("stat1Num").trim()){$("stat1Num").value="5+";$("stat1Label").value="Years coaching"}
+if(!raw("stat2Num").trim()){$("stat2Num").value="100+";$("stat2Label").value="Clients coached"}
+if(!raw("stat3Num").trim()){$("stat3Num").value="4.9";$("stat3Label").value="Member rating"}
+if(!raw("test1").trim())$("test1").value="The plan was clear from day one and I finally felt supported instead of overwhelmed.";
+if(!raw("test1Name").trim())$("test1Name").value="Member result";
+generate();flash("Launch polish applied. Add real photos and GHL embeds to finish.");
+}
 
 function img(url,label){return rawUrl(url)?`<img src="${esc(url)}" alt="${esc(label)}" loading="lazy">`:`<div class="ph"><span class="phIcon"></span>${esc(label)}</div>`}
 function rawUrl(url){return String(url||"").trim().length>0}
+function visual(url,seed,label){return rawUrl(url)?`<img src="${esc(url)}" alt="${esc(label)}" loading="lazy">`:`<img src="https://picsum.photos/seed/${esc(seed)}/1920/1080" alt="${esc(label)}" loading="lazy">`}
 function embed(code,label){return String(code||"").trim()?String(code):`<div class="embedPh"><span class="phIcon cal"></span>${esc(label)}</div>`}
-function data(){return{name:esc(raw("name")),title:esc(raw("title")),club:esc(raw("club")),location:esc(raw("location")),phone:esc(raw("phone")),email:esc(raw("email")),initials:esc((raw("name").trim().split(/\s+/).map(x=>x[0]).join("").slice(0,2)||"PT").toUpperCase())}}
+function data(){return{name:esc(raw("name")),title:esc(raw("title")),club:esc(raw("club")),location:esc(raw("location")),phone:esc(raw("phone")),email:esc(raw("email")),instagram:esc(raw("instagram")),initials:esc((raw("name").trim().split(/\s+/).map(x=>x[0]).join("").slice(0,2)||"PT").toUpperCase())}}
 
 /* ── Theme configuration: palette + font identity per template ── */
 const themeConf={
-signature:{pal:["#F6F4EF","#FFFFFF","#16140F","#6B6557","#E6E1D6","#1E5A45","#16140F","#EFEBE2"],
-  disp:"'Fraunces',Georgia,serif", body:"'DM Sans',system-ui,sans-serif",
-  font:"Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700"},
-impact:{pal:["#0A0A0B","#131318","#F4F4F5","#A1A1AA","#2A2A32","#E8443B","#E8443B","#1A1A21"],
-  disp:"'Anton',Impact,sans-serif", body:"'Archivo',system-ui,sans-serif",
-  font:"Anton&family=Archivo:wght@400;500;600;700;800"},
-wellness:{pal:["#FBF5F0","#FFFFFF","#2A211C","#847469","#ECDFD5","#C2745C","#2A211C","#F6EBE3"],
-  disp:"'Cormorant Garamond',Georgia,serif", body:"'Mulish',system-ui,sans-serif",
-  font:"Cormorant+Garamond:wght@500;600;700&family=Mulish:wght@400;500;600;700"},
-data:{pal:["#F4F7FB","#FFFFFF","#0C1322","#5A6678","#DBE3EF","#1A4FD6","#0C1322","#E9F0FB"],
-  disp:"'Space Grotesk',system-ui,sans-serif", body:"'Inter',system-ui,sans-serif",
-  font:"Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700"},
-concierge:{pal:["#F4F1EA","#FFFFFF","#1A1814","#79705F","#DCD4C5","#9A7B45","#1A1814","#ECE6DA"],
-  disp:"'Playfair Display',Georgia,serif", body:"'Jost',system-ui,sans-serif",
-  font:"Playfair+Display:wght@500;600;700&family=Jost:wght@300;400;500;600"},
-mono:{pal:["#FFFFFF","#FFFFFF","#0A0A0A","#6B6B6B","#E6E6E6","#0A0A0A","#0A0A0A","#F4F4F4"],
-  disp:"'Inter Tight',system-ui,sans-serif", body:"'Inter',system-ui,sans-serif",
-  font:"Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600"}
+signature:{design:"Lumina Brand Guidelines",pal:["#FFFFFF","#FFFFFF","#111827","#4B5563","#CBD5E1","#FDBA74","#11151D","#F8FAFC"],
+  disp:"'Inter',system-ui,sans-serif", body:"'Inter',system-ui,sans-serif",
+  font:"Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700"},
+impact:{design:"Aether - The New Frontier",pal:["#050505","#111111","#FFFFFF","#A1A1AA","#27272A","#FFFFFF","#FFFFFF","#18181B"],
+  disp:"'Inter',system-ui,sans-serif", body:"'Inter',system-ui,sans-serif",
+  font:"Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700"},
+data:{design:"Ecosystem Visualization",pal:["#FFFFFF","#FFFFFF","#111827","#4B5563","#D8DADF","#ED7B46","#E48B59","#EEF0F4"],
+  disp:"'Inter',system-ui,sans-serif", body:"'Inter',system-ui,sans-serif",
+  font:"Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700"},
+wellness:{design:"NeuroSync | Master Your Mind",pal:["#FFFFFF","#FFFFFF","#111827","#4B5563","#E5E7EB","#CC8066","#334155","#F6F3F1"],
+  disp:"'Inter',system-ui,sans-serif", body:"'Inter',system-ui,sans-serif",
+  font:"Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700"},
+concierge:{design:"Auralis - Neural Audio Engine",pal:["#FFFFFF","#FFFFFF","#111827","#4B5563","#E5E7EB","#EA580C","#191C21","#FFF2E8"],
+  disp:"'Geist',system-ui,sans-serif", body:"'Geist',system-ui,sans-serif",
+  font:"Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700"},
+mono:{design:"Instance.io - Identity Protocol",pal:["#181716","#191C21","#FFFFFF","#A1A1AA","#D1CFC7","#E4573D","#34D399","#20201E"],
+  disp:"'Inter',system-ui,sans-serif", body:"'Inter',system-ui,sans-serif",
+  font:"Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700"}
 };
 function fontLink(theme){const T=themeConf[theme]||themeConf.signature;return `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=${T.font}&display=swap" rel="stylesheet">`}
 
 function lum(hex){try{hex=String(hex).replace('#','');if(hex.length===3)hex=hex.split('').map(c=>c+c).join('');if(!/^[0-9a-f]{6}$/i.test(hex))return 1;const v=[0,2,4].map(i=>{let c=parseInt(hex.slice(i,i+2),16)/255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}catch(e){return 1}}
+function templateSkin(theme){
+if(theme==="impact")return `
+:root{--radius:8px;--br:8px}
+body{background:#050505;color:#fff}
+.nav{border-radius:8px;border-color:#27272A;background:rgba(5,5,5,.82)}
+.brand span,.links a:not(.btn){font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.hero{text-align:left;place-items:end start;background:#050505}
+.heroContent{margin-left:max(24px,6vw);margin-right:auto;width:min(980px,calc(100% - 48px))}
+.heroKicker{font-family:'JetBrains Mono',monospace;color:#A1A1AA}
+.hero h1{margin:0;max-width:980px;font-weight:500}
+.hero .lead{margin-left:0}.hero .actions,.heroTrust{justify-content:flex-start}
+.inlineImage{display:none}
+.bento{border-radius:8px;gap:16px;background:transparent;border:0}
+.bentoCard{border:1px solid #27272A;border-radius:8px;background:#111111}
+.marquee{background:#fff;color:#050505}
+.accordion{gap:16px}.slice{border-radius:8px}
+`;
+if(theme==="data")return `
+:root{--radius:16px;--br:8px}
+body{background:linear-gradient(180deg,#fff,#F6F7F8)}
+.nav{border-radius:16px;background:rgba(255,255,255,.9)}
+.hero{background:#fff;color:#111827;text-align:left;place-items:center start}
+.hero:before{background:radial-gradient(650px 380px at 72% 34%,rgba(237,123,70,.22),transparent 68%)}
+.heroMedia{left:auto;width:48%;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);opacity:.72}
+.heroContent{margin-left:max(24px,6vw);width:min(760px,calc(100% - 48px))}
+.heroKicker,.hero .lead,.heroTrust{color:#4B5563}.heroTrust .tItem b{color:#111827}
+.hero .actions,.heroTrust{justify-content:flex-start}
+.hero .btn.light{color:#111827;border-color:#D8DADF;background:#fff}
+.inlineImage{filter:none;box-shadow:inset 0 0 0 2px rgba(237,123,70,.4)}
+.bento{background:#D8DADF;border-color:#D8DADF;border-radius:16px}
+.bentoCard{background:#fff}.bentoCard:after{content:"";position:absolute;inset:18px;border:1px dashed rgba(83,97,122,.2);border-radius:12px;pointer-events:none}
+.marquee{background:#53617A;color:#fff}
+.motionStatement{background:#53617A}
+`;
+if(theme==="wellness")return `
+:root{--radius:8px;--br:8px}
+body{background:#fff}
+.nav{background:rgba(255,255,255,.88);border-radius:8px}
+.hero{background:linear-gradient(180deg,#fff,#F6F3F1);color:#111827;text-align:center}
+.heroMedia{opacity:.18;mix-blend-mode:multiply}.heroMedia img{filter:grayscale(1) contrast(1.05) brightness(1.1)}
+.hero:before{background:radial-gradient(680px 420px at 50% 36%,rgba(204,128,102,.18),transparent 70%)}
+.heroKicker,.hero .lead,.heroTrust{color:#4B5563}.heroTrust .tItem b{color:#111827}
+.hero .btn.light{color:#334155;border-color:#E5E7EB;background:#fff}
+.bento{border-radius:8px;background:#E5E7EB;border-color:#E5E7EB}
+.bentoCard{background:#fff;border-radius:8px}
+.bentoWide{background:#191C21;color:#fff}.bentoWide p{color:rgba(255,255,255,.68)}
+.marquee{background:#334155;color:#fff}
+.slice{border-radius:8px}.motionStatement{background:#191C21}
+`;
+if(theme==="concierge")return `
+:root{--radius:8px;--br:8px}
+body{background:#fff}
+.nav{border-radius:8px;background:rgba(255,255,255,.92)}
+.hero{background:#fff;color:#111827;text-align:left;place-items:center start}
+.hero:before{background:linear-gradient(90deg,#fff 0 50%,rgba(253,186,116,.22))}
+.heroMedia{left:auto;right:4vw;top:18%;bottom:12%;width:36%;height:auto;border-radius:8px;overflow:hidden;opacity:1}
+.heroMedia img{filter:grayscale(.2) contrast(1.1) brightness(.88)}
+.heroContent{margin-left:max(24px,7vw);width:min(720px,calc(100% - 48px))}
+.hero h1{max-width:720px}.heroKicker,.hero .lead,.heroTrust{color:#4B5563}.heroTrust .tItem b{color:#111827}
+.hero .actions,.heroTrust{justify-content:flex-start}.hero .btn.light{color:#111827;border-color:#E5E7EB;background:#fff}
+.inlineImage{display:none}
+.bento{border-radius:8px;background:#E5E7EB;border-color:#E5E7EB}.bentoCard{border-radius:8px;background:#fff}
+.offerCard,.embedBox{border-radius:8px}.booking .embedGrid{grid-template-columns:.7fr 1.3fr}
+.marquee{background:#191C21;color:#FDBA74}
+`;
+if(theme==="mono")return `
+:root{--radius:32px;--br:20px}
+body{background:#181716;color:#fff}
+.nav{background:rgba(25,28,33,.88);border-color:rgba(209,207,199,.24)}
+.logo{background:#34D399;color:#181716}.links .btn{background:#34D399;color:#181716}
+.hero{background:#181716;text-align:center}.hero:before{background:radial-gradient(680px 420px at 50% 35%,rgba(52,211,153,.14),transparent 70%),linear-gradient(180deg,rgba(24,23,22,.2),#181716)}
+.heroKicker{font-family:'JetBrains Mono',monospace;color:#34D399}.hero .btn.accent{background:#34D399;color:#181716}.hero .btn.light{color:#fff;border-color:rgba(209,207,199,.32);background:rgba(255,255,255,.05)}
+.inlineImage{border:1px solid rgba(52,211,153,.45);filter:grayscale(1)}
+.bento{background:rgba(209,207,199,.26);border-color:rgba(209,207,199,.3);border-radius:32px}
+.bentoCard{background:#191C21;border-radius:32px}.bentoCard h3{font-family:'JetBrains Mono',monospace;text-transform:uppercase;font-size:clamp(18px,1.9vw,30px)}
+.marquee{background:#34D399;color:#181716}.motionStatement{background:#191C21}
+.slice{border-radius:32px}.offerCard{background:#E4573D;color:#fff}
+`;
+return `
+:root{--radius:8px;--br:8px}
+body{background:#fff}
+.nav{background:rgba(255,255,255,.86);border-radius:8px}
+.hero{background:#fff;color:#111827;text-align:center}
+.hero:before{background:radial-gradient(760px 430px at 50% 35%,rgba(253,186,116,.22),transparent 68%)}
+.heroMedia{opacity:.16;mix-blend-mode:multiply}.heroMedia img{filter:grayscale(1) contrast(1.05) brightness(1.05)}
+.heroKicker,.hero .lead,.heroTrust{color:#4B5563}.heroTrust .tItem b{color:#111827}
+.hero .btn.light{color:#111827;border-color:#CBD5E1;background:#fff}
+.bento{border-radius:8px;background:#CBD5E1;border-color:#CBD5E1}.bentoCard{border-radius:8px;background:#fff}
+.marquee{background:#11151D;color:#FDBA74}
+.motionStatement{background:#11151D}
+.slice{border-radius:8px}
+`;
+}
 function css(theme){
 const T=themeConf[theme]||themeConf.signature;
 const [bg,card,ink,muted,line,accent,button,soft]=T.pal;
@@ -508,7 +689,7 @@ h3{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.2;let
 .phIcon.cal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 9h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
 .stars{color:#D99A34;letter-spacing:2px;font-size:14px}
 .sec{padding:clamp(88px,11vw,164px) 0}
-.services,.process,.statement,.about,.testimonials,.offer,.booking,.enquiry,#faq{padding:clamp(88px,11vw,164px) 0}
+.services,.process,.statement,.fit,.about,.testimonials,.offer,.booking,.enquiry,#faq{padding:clamp(88px,11vw,164px) 0}
 .sectionIntro{max-width:680px}
 
 .proof{padding:0}
@@ -529,6 +710,12 @@ h3{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.2;let
 .stepItem b{font-family:var(--display);font-weight:600;font-size:46px;line-height:.8;color:color-mix(in srgb,var(--accent) 45%,var(--line));display:block;margin-bottom:20px;letter-spacing:-.03em}
 .stepItem h3{margin-bottom:10px}
 .stepItem p{color:var(--muted);line-height:1.6}
+.fitGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,5vw,76px);align-items:start;margin-top:clamp(48px,6vw,78px)}
+.fitPanel{border-top:1px solid var(--line);padding-top:28px}
+.fitPanel strong{display:block;font-family:var(--display);font-weight:600;font-size:clamp(28px,3vw,44px);line-height:1.08;letter-spacing:-.02em}
+.fitList{display:grid;gap:14px}
+.fitList div{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-weight:500;line-height:1.55}
+.fitList div:before{content:"";flex:none;width:9px;height:9px;border-radius:99px;background:var(--accent);margin-top:8px}
 
 .statement .big{font-family:var(--display);font-weight:600;font-size:clamp(38px,5.6vw,86px);line-height:1.02;letter-spacing:-.03em;max-width:18ch}
 .statement .lead{margin-top:30px;max-width:52ch}
@@ -585,7 +772,7 @@ footer p{color:rgba(255,255,255,.55);margin-top:9px}
 html.anim [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 html.anim [data-reveal].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html.anim [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}.btn:hover{transform:none!important}}
-@media(max-width:920px){.editorial,.steps3,.tGrid,.aboutGrid,.offerBox,.embedGrid{grid-template-columns:1fr}.contact{position:relative;top:auto}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:920px){.editorial,.steps3,.tGrid,.aboutGrid,.offerBox,.embedGrid,.fitGrid{grid-template-columns:1fr}.contact{position:relative;top:auto}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:640px){.wrap{width:min(100% - 36px,1200px)}.actions{flex-direction:column;align-items:stretch}.actions .btn{width:100%}.photos{grid-template-columns:1fr}.photos>div:first-child{grid-row:auto}.mobileSticky{display:block}.footerRow{display:block}.footerRow .btn{margin-top:20px}}`;
 
 let nav=`header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
@@ -599,6 +786,64 @@ let nav=`header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,va
 .links a:not(.btn):hover{color:var(--ink)}
 .links .btn{min-height:44px;padding:11px 22px;font-size:14px}
 @media(max-width:760px){.links a:not(.btn){display:none}}`;
+
+let taste=`
+body{background:
+radial-gradient(900px 560px at 50% -10%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),
+radial-gradient(760px 520px at 88% 16%,color-mix(in srgb,var(--ink) 10%,transparent),transparent 68%),
+linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 86%,#000 14%));overflow-x:hidden}
+main{overflow-x:hidden;width:100%;max-width:100%}
+.wrap{width:min(1360px,calc(100% - 48px))}
+header{position:sticky;top:18px;z-index:80;border:0;background:transparent;padding:0 18px;pointer-events:none}
+.nav{height:68px;width:min(1120px,100%);margin:0 auto;padding:0 10px 0 18px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);box-shadow:0 24px 80px -42px rgba(0,0,0,.55);backdrop-filter:blur(22px);pointer-events:auto}
+.logo{border-radius:999px;background:var(--accent);color:var(--accent-ink);box-shadow:0 16px 40px -20px var(--accent)}
+.brand strong{font-weight:800;letter-spacing:0}
+.brand span{font-size:12px}
+.links{gap:24px}.links .btn{border-radius:999px;background:var(--ink);color:var(--bg)}
+.hero{position:relative;min-height:calc(100vh - 18px);display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:clamp(120px,15vw,210px) 0 clamp(84px,10vw,130px);background:#090909}
+.heroMedia{position:absolute;inset:0;z-index:0}.heroMedia img,.heroMedia .ph{height:100%;border-radius:0;filter:grayscale(1) contrast(1.2) brightness(.72);transform:scale(1.04)}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 38%,rgba(0,0,0,.14),rgba(0,0,0,.78) 68%,#050505 100%),linear-gradient(180deg,rgba(5,5,5,.5),rgba(5,5,5,.95))}
+.heroContent{position:relative;z-index:2;width:min(1180px,calc(100% - 44px));margin:auto}
+.heroKicker{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:700;margin-bottom:28px}
+.hero h1{max-width:1120px;margin:0 auto;font-family:var(--display);font-size:clamp(48px,6vw,108px);line-height:.94;letter-spacing:0;font-weight:800;text-wrap:balance}
+.inlineImage{display:inline-block;width:clamp(72px,9vw,154px);height:clamp(34px,4.1vw,58px);border-radius:999px;vertical-align:middle;margin:0 .14em;background:url("https://picsum.photos/seed/bifc-training-motion/420/180") center/cover;box-shadow:inset 0 0 0 2px rgba(255,255,255,.38);filter:grayscale(1) contrast(1.25)}
+.hero .lead{margin:28px auto 0;max-width:760px;color:rgba(255,255,255,.78);font-size:clamp(18px,1.7vw,24px)}
+.hero .actions{justify-content:center;margin-top:38px}.hero .btn{border-radius:999px;min-width:190px}.hero .btn.light{color:#fff;border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.07)}
+.heroTrust{justify-content:center;color:rgba(255,255,255,.72)}.heroTrust .tItem b{color:#fff}
+.proof{background:#050505;color:#fff}.stats{border-color:rgba(255,255,255,.12)}
+.stat+.stat{border-color:rgba(255,255,255,.12)}.stat span{color:rgba(255,255,255,.55)}
+.services,.fit,.process,.about,.testimonials,.offer,.booking,.enquiry,#faq{padding:clamp(110px,14vw,210px) 0}
+.sectionIntro{max-width:980px}.sectionIntro h2{max-width:980px}
+.tag{margin-bottom:24px;color:var(--accent);letter-spacing:.16em}.tag:before{display:none}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:dense;gap:1px;margin-top:clamp(46px,6vw,82px);background:var(--line);border:1px solid var(--line);overflow:hidden;border-radius:28px}
+.bentoCard{min-height:300px;padding:clamp(28px,4vw,46px);background:var(--card);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .7s cubic-bezier(.2,.7,.2,1),background .4s}
+.bentoCard:hover{background:color-mix(in srgb,var(--card) 88%,var(--accent) 12%)}
+.bentoCard:hover .bentoMedia img{transform:scale(1.06)}
+.bentoLarge{grid-column:span 5}.bentoWide{grid-column:span 7}.bentoThird{grid-column:span 4}
+.bentoCard h3{font-size:clamp(26px,2.7vw,44px);letter-spacing:0;max-width:12ch}.bentoCard p{color:var(--muted);max-width:42ch;margin-top:18px}
+.bentoMedia{position:absolute;inset:auto 0 0 auto;width:46%;height:58%;opacity:.22;overflow:hidden;border-top-left-radius:90px}.bentoMedia img{height:100%;filter:grayscale(1) contrast(1.25);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--ink);color:var(--bg);padding:22px 0}
+.marqueeTrack{display:flex;width:max-content;gap:32px;animation:marquee 28s linear infinite;font-size:clamp(28px,5vw,78px);font-weight:800;letter-spacing:0;white-space:nowrap;text-transform:uppercase}
+.marqueeTrack span{display:inline-flex;align-items:center;gap:32px;opacity:.92}.marqueeTrack span:after{content:"";width:.3em;height:.3em;border-radius:999px;background:var(--accent)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.motionStatement{background:var(--ink);color:#fff}.motionStatement .big{max-width:1090px}.motionStatement .lead{color:rgba(255,255,255,.66)}
+.word{opacity:.16;display:inline-block}
+.accordion{display:flex;gap:10px;min-height:560px;margin-top:clamp(48px,6vw,80px)}
+.slice{position:relative;flex:1;border-radius:28px;overflow:hidden;background:var(--soft);transition:flex .8s cubic-bezier(.2,.7,.2,1)}
+.slice:hover{flex:2.35}.slice img,.slice .ph{height:100%;filter:grayscale(1) contrast(1.18);transition:transform .9s cubic-bezier(.2,.7,.2,1)}.slice:hover img{transform:scale(1.06)}
+.sliceText{position:absolute;left:24px;right:24px;bottom:24px;color:#fff;z-index:2;text-shadow:0 2px 22px rgba(0,0,0,.55)}.slice:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.78))}
+.sliceText strong{display:block;font-size:clamp(22px,2.2vw,36px);line-height:1.05}.sliceText span{display:block;margin-top:10px;color:rgba(255,255,255,.72)}
+.stepItem b{display:none}.stepItem{border-color:var(--line);padding-top:34px}
+.block .idx{display:none}
+.tGrid{gap:1px;background:var(--line);border:1px solid var(--line);border-radius:28px;overflow:hidden}.tCard{border:0;background:var(--card);padding:clamp(28px,4vw,44px)}
+.offerCard{border-radius:28px;box-shadow:0 34px 90px -52px rgba(0,0,0,.6)}
+.embedBox{border-radius:28px}.footerRow{align-items:flex-end}
+html.anim [data-scale]{transform:scale(.86);opacity:.2}
+@media(max-width:920px){header{top:10px;padding:0 10px}.nav{height:auto;min-height:64px;padding:10px 12px}.hero{min-height:820px}.bento{grid-template-columns:1fr}.bentoLarge,.bentoWide,.bentoThird{grid-column:span 1}.bentoMedia{width:55%}.accordion{flex-direction:column;min-height:0}.slice{height:320px}.slice:hover{flex:1}.hero h1{font-size:clamp(34px,5.4vw,42px);line-height:1}.inlineImage{width:64px;height:30px}}
+@media(max-width:640px){.wrap{width:min(100% - 34px,1360px)}.hero{min-height:760px}.heroKicker{font-size:11px}.hero h1{font-size:clamp(30px,8.8vw,38px)}.inlineImage{width:56px;height:28px}.bentoCard{min-height:260px}.marqueeTrack{font-size:36px}.links .btn{padding:11px 16px;min-width:0}}
+`;
+
+return root+base+nav+taste+templateSkin(theme);
 
 if(theme==="impact")return root+base+nav+`
 :root{--br:0}
@@ -617,7 +862,7 @@ header{background:rgba(10,10,11,.82);border-color:#23232a}
 .heroTrust{color:#9a9aa3}.heroTrust .tItem b{color:#fff}
 .stats{border-color:#23232a}.stat+.stat{border-color:#23232a}
 .statement{background:#0A0A0B;color:#fff}.statement .big{font-size:clamp(46px,7vw,120px)}
-.services,.process,.testimonials,.offer,.proof{background:#0A0A0B;color:#fff}
+.services,.process,.fit,.testimonials,.offer,.proof{background:#0A0A0B;color:#fff}
 .block,.stepItem,.tCard{border-color:#2a2a32}
 .block .idx{color:var(--accent)}
 .tCard p{color:#fff}.tWho{color:#9a9aa3}
@@ -753,12 +998,7 @@ return `<div class="heroTrust"><span class="stars">★★★★★</span>${clien
 
 function hero(d,theme){
 const t=trust(d);
-if(theme==="impact")return `${nav(d)}<section class="hero"><div class="heroBg">${img(raw("heroImage"),raw("name")+" training")}</div><div class="wrap heroInner"><div class="heroContent" data-reveal><div class="tag">${d.title}</div><h1>${esc(raw("headline"))}</h1><p class="lead">${esc(raw("subheadline"))}</p><div class="actions"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a><a href="#coaching" class="btn light">View coaching</a></div>${t}</div></div></section>`;
-if(theme==="wellness")return `${nav(d)}<section class="hero"><div class="wrap heroGrid"><div class="heroVisual" data-reveal>${img(raw("heroImage"),raw("name")+" training")}</div><div data-reveal><div class="tag">${d.title}</div><h1>${esc(raw("headline"))}</h1><p class="lead">${esc(raw("subheadline"))}</p><div class="quote"><p>${esc(raw("test1"))}</p><small>${esc(raw("test1Name"))}</small></div><div class="actions"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a></div>${t}</div></div></section>`;
-if(theme==="data")return `${nav(d)}<section class="hero"><div class="wrap"><div class="heroTop"><div data-reveal><div class="tag">${d.title}</div><h1>${esc(raw("headline"))}</h1><p class="lead">${esc(raw("subheadline"))}</p><div class="actions"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a><a href="#results" class="btn light">The approach</a></div>${t}</div><div class="heroVisual" data-reveal>${img(raw("heroImage"),raw("name")+" training")}</div></div><div class="metricGrid" data-reveal><div class="metric"><strong>01 / Assess</strong><span>Where you are</span></div><div class="metric"><strong>02 / Plan</strong><span>What to do</span></div><div class="metric"><strong>03 / Train</strong><span>Coached sessions</span></div><div class="metric"><strong>04 / Progress</strong><span>Measured results</span></div></div></div></section>`;
-if(theme==="concierge")return `${nav(d)}<section class="hero"><div class="wrap"><div class="heroContent" data-reveal><div class="tag">${d.title}</div><h1>${esc(raw("headline"))}</h1><p class="lead">${esc(raw("subheadline"))}</p><div class="actions"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a><a href="#about" class="btn light">Meet your coach</a></div>${t}</div><div class="heroVisual" data-reveal>${img(raw("heroImage"),raw("name")+" training")}</div></div></section>`;
-if(theme==="mono")return `${nav(d)}<section class="hero"><div class="wrap"><div class="heroContent" data-reveal><div class="tag">${d.title}</div><h1>${esc(raw("headline"))}</h1><p class="lead">${esc(raw("subheadline"))}</p><div class="actions"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a><a href="#coaching" class="btn text">See coaching options</a></div>${t}</div></div><div class="wrap" style="margin-top:0"><div class="heroVisual" data-reveal>${img(raw("heroImage"),raw("name")+" training")}</div></div></section>`;
-return `${nav(d)}<section class="hero"><div class="wrap heroGrid"><div data-reveal><div class="tag">${d.title}</div><h1>${esc(raw("headline"))}</h1><p class="lead">${esc(raw("subheadline"))}</p><div class="actions"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a><a href="#offer" class="btn text">What's included</a></div>${t}</div><div class="heroVisual" data-reveal>${img(raw("heroImage"),raw("name")+" training")}<div class="quote"><p>${esc(raw("test1"))}</p><small>${esc(raw("test1Name"))}</small></div></div></div></section>`
+return `${nav(d)}<section class="hero"><div class="heroMedia" data-scale>${visual(raw("heroImage"),"bifc-hero-strength",raw("name")+" training")}</div><div class="heroContent" data-reveal><div class="heroKicker">${d.title} at ${d.club}</div><h1>${esc(raw("headline"))} <span class="inlineImage" aria-hidden="true"></span></h1><p class="lead">${esc(raw("subheadline"))}</p><div class="actions"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a><a href="#coaching" class="btn light">View coaching</a></div>${t}</div></section>`
 }
 
 function statsBand(){
@@ -766,40 +1006,65 @@ const items=[[raw("stat1Num"),raw("stat1Label")],[raw("stat2Num"),raw("stat2Labe
 if(!items.length)return "";
 return `<section class="proof"><div class="wrap"><div class="stats" data-reveal>${items.map(s=>`<div class="stat"><strong>${esc(s[0])}</strong><span>${esc(s[1])}</span></div>`).join("")}</div></div></section>`;
 }
+function personaName(){
+const el=$("persona"), opt=el&&el.options[el.selectedIndex];
+return opt?opt.text.replace(/\s·\s/g," for ").toLowerCase():"everyday fitness clients";
+}
+function fitSection(){
+const pkg=currentPackage(), g=currentGoal();
+return `<section class="fit"><div class="wrap"><div class="sectionIntro" data-reveal><div class="tag">Best fit</div><h2>Built for ${esc(personaName())} who want ${esc(pkg.name)}.</h2></div><div class="fitGrid"><div class="fitPanel" data-reveal><strong>This is for you if the main challenge is simple: ${esc(raw("clientProblem")||"you need a clearer plan and better accountability.")}</strong><p class="lead">The first step is a ${esc(g.label)} so you can get direction before committing to anything bigger.</p></div><div class="fitList" data-reveal><div>You want a plan that removes guesswork and tells you what to do next.</div><div>You want coaching that matches your current confidence, schedule and experience.</div><div>You want support from a real trainer, not another random program saved on your phone.</div></div></div></div></section>`;
+}
+function marqueeSection(){
+const items=["Strength with structure","Confidence on the gym floor","Coaching that follows up","Technique you can trust","Progress that compounds"];
+const row=items.concat(items).map(x=>`<span>${esc(x)}</span>`).join("");
+return `<section class="marquee" aria-label="Coaching outcomes"><div class="marqueeTrack">${row}</div></section>`;
+}
+function proofWords(){
+const text="No random workouts. No cold template plan. Just a coached path from first conversation to first result, built around the person in front of the trainer.";
+return text.split(" ").map(w=>`<span class="word">${esc(w)} </span>`).join("");
+}
 
 function sections(d){
 const gallery=[raw("photo1"),raw("photo2"),raw("photo3")].some(x=>x.trim());
 const tArr=[[raw("test1"),raw("test1Name")],[raw("test2"),raw("test2Name")],[raw("test3"),raw("test3Name")]].filter(t=>t[0].trim());
 const tests=tArr.map(t=>`<div class="tCard" data-reveal><div class="stars">★★★★★</div><p>${esc(t[0])}</p><div class="tWho">${esc(t[1]||"Member")}</div></div>`).join("");
+const g=currentGoal();
 return `${statsBand()}
-<section id="coaching" class="services"><div class="wrap"><div class="sectionIntro" data-reveal><div class="tag">Coaching</div><h2>Support that fits where you are right now.</h2></div><div class="editorial"><div class="block" data-reveal><span class="idx">01</span><h3>${esc(raw("offer1Title"))}</h3><p>${esc(raw("offer1Text"))}</p></div><div class="block" data-reveal><span class="idx">02</span><h3>${esc(raw("offer2Title"))}</h3><p>${esc(raw("offer2Text"))}</p></div><div class="block" data-reveal><span class="idx">03</span><h3>${esc(raw("offer3Title"))}</h3><p>${esc(raw("offer3Text"))}</p></div></div></div></section>
-<section id="results" class="statement"><div class="wrap"><div class="tag" data-reveal>The approach</div><p class="big" data-reveal>Clear plan. Real coaching. Progress you can feel.</p><p class="lead" data-reveal>No guesswork and no random workouts — just structured training matched to your goals, your schedule and your life.</p></div></section>
-<section class="process"><div class="wrap"><div class="sectionIntro" data-reveal><div class="tag">How it works</div><h2>Three simple steps to your first session.</h2></div><div class="steps3"><div class="stepItem" data-reveal><b>1</b><h3>Book your consult</h3><p>Pick a time and tell me a little about your goals.</p></div><div class="stepItem" data-reveal><b>2</b><h3>Get a clear plan</h3><p>We map out your goals, history and the best next step.</p></div><div class="stepItem" data-reveal><b>3</b><h3>Start with support</h3><p>Begin coaching matched to your ability and lifestyle.</p></div></div></div></section>
-<section id="about" class="about"><div class="wrap aboutGrid">${checked("showGallery")&&gallery?`<div class="photos" data-reveal><div>${img(raw("photo1"),"Add a photo")}</div><div>${img(raw("photo2"),"Add a photo")}</div><div>${img(raw("photo3"),"Add a photo")}</div></div>`:""}<div class="panel" data-reveal><div class="tag">Your coach</div><h2>Training that feels clear, personal and achievable.</h2><p class="lead" style="margin-top:24px">${esc(raw("about"))}</p><div class="checks"><div>Learn to train properly, without feeling judged.</div><div>Follow a plan matched to your goals and schedule.</div><div>Build habits that hold up outside the gym too.</div></div>${raw("credentials").trim()?`<p style="margin-top:28px;font-weight:600">${esc(raw("credentials"))}</p>`:""}<div class="actions"><a href="#booking" class="btn accent">Start with a free consult</a></div></div></div></section>
+${marqueeSection()}
+<section id="coaching" class="services"><div class="wrap"><div class="sectionIntro" data-reveal><div class="tag">Coaching</div><h2>Support that fits where you are right now.</h2></div><div class="bento"><article class="bentoCard bentoLarge" data-reveal><div><h3>${esc(raw("offer1Title"))}</h3><p>${esc(raw("offer1Text"))}</p></div><div class="bentoMedia">${visual(raw("photo1"),"bifc-bento-lift","Coached training")}</div></article><article class="bentoCard bentoWide" data-reveal><div><h3>${esc(raw("offer2Title"))}</h3><p>${esc(raw("offer2Text"))}</p></div><div class="bentoMedia">${visual(raw("heroImage"),"bifc-bento-performance","Trainer support")}</div></article><article class="bentoCard bentoThird" data-reveal><div><h3>${esc(raw("offer3Title"))}</h3><p>${esc(raw("offer3Text"))}</p></div></article><article class="bentoCard bentoThird" data-reveal><div><h3>Built around the gap</h3><p>${esc(raw("clientProblem")||"Most people do not need more motivation. They need a clear next step and someone checking the work.")}</p></div></article><article class="bentoCard bentoThird" data-reveal><div><h3>Simple first move</h3><p>Start with a ${esc(g.label)} and leave knowing whether the plan fits your goals, routine and current confidence.</p></div></article></div></div></section>
+<section id="results" class="statement motionStatement"><div class="wrap"><div class="tag" data-reveal>The approach</div><p class="big" data-words>${proofWords()}</p><p class="lead" data-reveal>Structured training matched to your goals, schedule and real life.</p></div></section>
+${fitSection()}
+<section class="process"><div class="wrap"><div class="sectionIntro" data-reveal><div class="tag">How it works</div><h2>Three simple steps to your first session.</h2></div><div class="steps3"><div class="stepItem" data-reveal><b>1</b><h3>Take the first step</h3><p>Use the ${esc(g.action)} and tell me a little about your goals.</p></div><div class="stepItem" data-reveal><b>2</b><h3>Get a clear plan</h3><p>We map out your goals, history and the best next step.</p></div><div class="stepItem" data-reveal><b>3</b><h3>Start with support</h3><p>Begin coaching matched to your ability and lifestyle.</p></div></div></div></section>
+<section id="about" class="about"><div class="wrap aboutGrid">${checked("showGallery")?`<div class="accordion" data-reveal><div class="slice" data-scale>${visual(raw("photo1"),"bifc-gallery-coach","Coaching floor")}<div class="sliceText"><strong>Technique</strong><span>Clear cues and confident movement.</span></div></div><div class="slice" data-scale>${visual(raw("photo2"),"bifc-gallery-strength","Strength work")}<div class="sliceText"><strong>Structure</strong><span>Every session has a reason.</span></div></div><div class="slice" data-scale>${visual(raw("photo3"),"bifc-gallery-result","Member progress")}<div class="sliceText"><strong>Momentum</strong><span>Progress you can repeat.</span></div></div></div>`:""}<div class="panel" data-reveal><div class="tag">Your coach</div><h2>Training that feels clear, personal and achievable.</h2><p class="lead" style="margin-top:24px">${esc(raw("about"))}</p><div class="checks"><div>Learn to train properly, without feeling judged.</div><div>Follow a plan matched to your goals and schedule.</div><div>Build habits that hold up outside the gym too.</div></div>${raw("credentials").trim()?`<p style="margin-top:28px;font-weight:600">${esc(raw("credentials"))}</p>`:""}<div class="actions"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a></div></div></div></section>
 ${checked("showTestimonials")&&tests?`<section class="testimonials"><div class="wrap"><div class="sectionIntro" data-reveal><div class="tag">Members</div><h2>Real people. Real, steady progress.</h2></div><div class="tGrid">${tests}</div></div></section>`:""}
-<section id="offer" class="offer"><div class="wrap offerBox"><div class="offerLeft" data-reveal><div class="tag">Start here</div><h2>${esc(raw("starterTitle"))}</h2><p class="lead">${esc(raw("starterText"))}</p></div><div class="offerCard" data-reveal><div class="oTag">Free consult</div><strong>What you'll walk away with</strong><ul class="incl"><li>A clear read on your goals and where to start</li><li>A simple movement and technique screen</li><li>A personalised next-step training plan</li><li>Honest advice — no lock-in, no pressure</li></ul><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a><span class="guarantee">100% free · about 30 minutes</span></div></div></section>
-<section id="booking" class="booking"><div class="wrap embedGrid"><div class="panel contact" data-reveal><div class="tag">Book now</div><h2>Start with a free chat.</h2><p class="lead" style="margin-top:20px">Pick a time and we'll map out the best next step for your goals.</p><div class="contactRow"><strong>Trainer</strong><p>${d.name}</p></div><div class="contactRow"><strong>Location</strong><p>${d.club} · ${d.location}</p></div><div class="contactRow"><strong>Phone</strong><a href="tel:${phoneClean(raw("phone"))}">${d.phone}</a></div><div class="contactRow"><strong>Email</strong><a href="mailto:${d.email}">${d.email}</a></div></div><div class="embedBox" data-reveal>${embed(raw("calendar"),"Your booking calendar appears here once you paste the GHL embed code.")}</div></div></section>
+<section id="offer" class="offer"><div class="wrap offerBox"><div class="offerLeft" data-reveal><div class="tag">Start here</div><h2>${esc(raw("starterTitle"))}</h2><p class="lead">${esc(raw("starterText"))}</p></div><div class="offerCard" data-reveal><div class="oTag">${esc(g.label)}</div><strong>What you'll walk away with</strong><ul class="incl"><li>A clear read on your goals and where to start</li><li>A simple movement and technique screen</li><li>A personalised next-step training plan</li><li>Honest advice — no lock-in, no pressure</li></ul><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a><span class="guarantee">Low pressure · about 30 minutes</span></div></div></section>
+<section id="booking" class="booking"><div class="wrap embedGrid"><div class="panel contact" data-reveal><div class="tag">Book now</div><h2>Take the next step.</h2><p class="lead" style="margin-top:20px">Use the ${esc(g.action)} below and we'll map out the best next step for your goals.</p><div class="contactRow"><strong>Trainer</strong><p>${d.name}</p></div><div class="contactRow"><strong>Location</strong><p>${d.club} · ${d.location}</p></div><div class="contactRow"><strong>Phone</strong><a href="tel:${phoneClean(raw("phone"))}">${d.phone}</a></div><div class="contactRow"><strong>Email</strong><a href="mailto:${d.email}">${d.email}</a></div>${raw("instagram").trim()?`<div class="contactRow"><strong>Instagram</strong><a href="${d.instagram}" target="_blank" rel="noopener">View profile</a></div>`:""}</div><div class="embedBox" data-reveal>${embed(raw("calendar"),"Your booking calendar appears here once you paste the GHL embed code.")}</div></div></section>
 ${checked("showForm")?`<section class="enquiry"><div class="wrap embedGrid"><div data-reveal><div class="tag">Prefer a message?</div><h2>Send a quick enquiry.</h2><p class="lead" style="margin-top:20px">Rather get in touch before booking? Drop a message and I'll come back to you.</p></div><div class="embedBox" data-reveal>${embed(raw("form"),"Your enquiry form appears here once you paste the GHL embed code.")}</div></div></section>`:""}
 ${checked("showFAQ")?`<section id="faq"><div class="wrap"><div class="sectionIntro" data-reveal><div class="tag">Questions</div><h2>Good to know before you book.</h2></div><div class="faq" data-reveal><div class="faqItem active"><div class="faqQ">Do I need to be fit before starting?<span>−</span></div><div class="faqA">No. Coaching starts from wherever you are right now and builds from there.</div></div><div class="faqItem"><div class="faqQ">What happens in the free consultation?<span>+</span></div><div class="faqA">We talk through your goals, training history, schedule and what support makes sense for you.</div></div><div class="faqItem"><div class="faqQ">Do you help with nutrition?<span>+</span></div><div class="faqA">Yes — with practical habits and guidance rather than extreme dieting.</div></div><div class="faqItem"><div class="faqQ">Can beginners do this?<span>+</span></div><div class="faqA">Absolutely. Beginners often benefit the most from structure, technique and steady support.</div></div></div></div></section>`:""}`
 }
 function buildSite(){
 const d=data(), theme=raw("theme");
-const title=esc(raw("metaTitle")||`${raw("name")} | Personal Training at ${raw("club")}`);
-const desc=esc(raw("metaDescription")||`${raw("name")} offers personal training at ${raw("club")} in ${raw("location")}. Book a free consultation and get a clear plan for your goals.`);
-const script=`document.documentElement.classList.add('anim');var io=new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});document.querySelectorAll('.faqQ').forEach(function(q){q.addEventListener('click',function(){var item=q.parentElement;var active=item.classList.contains('active');document.querySelectorAll('.faqItem').forEach(function(i){i.classList.remove('active');var s=i.querySelector('.faqQ span');if(s)s.textContent='+'});if(!active){item.classList.add('active');var s=q.querySelector('span');if(s)s.textContent='−'}})});`;
-return `<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}">${fontLink(theme)}<style>${css(theme)}</style></head><body><main id="top">${hero(d,theme)}${sections(d)}</main><footer><div class="wrap footerRow"><div><strong>${d.name} Personal Training</strong><p>${d.club} · ${d.location}</p></div><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a></div></footer><div class="mobileSticky"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a></div><script>${script}<\/script></body></html>`
+const g=currentGoal(), pkg=currentPackage();
+const title=esc(raw("metaTitle")||`${raw("name")} | ${pkg.name} at ${raw("club")}`);
+const desc=esc(raw("metaDescription")||`${raw("name")} offers ${pkg.name} at ${raw("club")} in ${raw("location")}. ${g.cta} and get a clear plan for your goals.`);
+const script=`document.documentElement.classList.add('anim');var io=new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});function initMotion(){if(!window.gsap){document.querySelectorAll('[data-scale]').forEach(function(el){el.style.transform='none';el.style.opacity='1'});document.querySelectorAll('.word').forEach(function(el){el.style.opacity='1'});return}gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('[data-scale]').forEach(function(el){gsap.fromTo(el,{scale:.86,opacity:.25},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:el,start:'top 88%',end:'bottom 20%',scrub:true}})});gsap.utils.toArray('.word').forEach(function(el,i){gsap.to(el,{opacity:1,ease:'none',scrollTrigger:{trigger:'[data-words]',start:'top 72%',end:'bottom 38%',scrub:true},delay:i*.01})});gsap.utils.toArray('.bentoCard,.tCard,.offerCard').forEach(function(el){gsap.from(el,{y:60,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%'}})});var statement=document.querySelector('.motionStatement');if(statement&&window.matchMedia('(min-width: 900px)').matches){ScrollTrigger.create({trigger:statement,start:'top top',end:'+=420',pin:true,pinSpacing:true})}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initMotion)}else{initMotion()}document.querySelectorAll('.faqQ').forEach(function(q){q.addEventListener('click',function(){var item=q.parentElement;var active=item.classList.contains('active');document.querySelectorAll('.faqItem').forEach(function(i){i.classList.remove('active');var s=i.querySelector('.faqQ span');if(s)s.textContent='+'});if(!active){item.classList.add('active');var s=q.querySelector('span');if(s)s.textContent='-'}})});`;
+return `<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}">${fontLink(theme)}<style>${css(theme)}</style></head><body><main id="top">${hero(d,theme)}${sections(d)}</main><footer><div class="wrap footerRow"><div><strong>${d.name} Personal Training</strong><p>${d.club} · ${d.location}</p></div><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a></div></footer><div class="mobileSticky"><a href="#booking" class="btn accent">${esc(raw("primaryCta"))}</a></div><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"><\/script><script>${script}<\/script></body></html>`
 }
 
 function updateQuality(){
+const g=currentGoal(), pkg=currentPackage();
 let checks=[
  ["Trainer name added",raw("name").trim()],
+ ["Website goal selected",raw("conversionGoal").trim()],
+ ["Offer/package selected",raw("packageType").trim()],
  ["Phone and email added",raw("phone").trim()&&raw("email").trim()],
  ["Hero headline written",raw("headline").length>15&&raw("subheadline").length>20],
+ ["Client problem is specific",raw("clientProblem").length>20],
  ["About section detailed",raw("about").length>45],
  ["At least one real photo",[raw("heroImage"),raw("photo1"),raw("photo2"),raw("photo3")].some(x=>x.trim())],
  ["Coaching options filled",raw("offer1Title")&&raw("offer2Title")&&raw("offer3Title")],
  ["Starter offer written",raw("starterTitle")&&raw("starterText")],
- ["Booking calendar connected",raw("calendar").trim()],
+ [`${g.action.charAt(0).toUpperCase()+g.action.slice(1)} connected`,raw("calendar").trim()||raw("form").trim()||raw("phone").trim()],
  ["Testimonials added",raw("test1")&&raw("test2")]
 ];
 let points=0;$("quality").innerHTML="";
@@ -807,6 +1072,14 @@ checks.forEach(([label,ok])=>{if(ok)points+=100/checks.length;let div=document.c
 let score=Math.round(points);
 $("score").textContent=score;$("scoreBar").style.width=score+"%";
 $("scoreLabel").textContent=score>=85?"Launch ready":score>=60?"Almost there":score>=30?"Taking shape":"Drafting";
+if($("launchSummary")){
+const missing=checks.filter(c=>!c[1]).map(c=>c[0]).slice(0,3);
+$("launchSummary").innerHTML=[
+["Goal",`This page is optimised for ${g.label} leads.`],
+["Offer",`Primary offer: ${pkg.name}.`],
+["Next",missing.length?`Finish: ${missing.join(", ")}.`:"Ready to copy into GHL, then test the live booking path."]
+].map(x=>`<div class="launchCard"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+}
 }
 
 function slug(){return (raw("name")||"yourname").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,24)||"yourname"}
